@@ -69,6 +69,16 @@ pub struct TrayIcon {
     internal_id: u32,
 }
 
+impl std::fmt::Debug for TrayIcon {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("TrayIcon")
+            .field("hwnd", &self.hwnd)
+            .field("menu", &"<ContextMenu>")
+            .field("internal_id", &self.internal_id)
+            .finish()
+    }
+}
+
 impl TrayIcon {
     pub fn new(id: TrayIconId, attrs: TrayIconAttributes) -> crate::Result<Self> {
         let internal_id = COUNTER.next();
